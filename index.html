@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="CAMPUS PULSE — афиша студенческих мероприятий" />
+  <title>CAMPUS PULSE — афиша университета</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Campus Pulse">
+        <span class="brand-mark">CP</span><span>CAMPUS <b>PULSE</b></span>
+      </a>
+      <nav class="nav"><a href="#events">Афиша</a><a href="#my-events">Мои события</a></nav>
+      <div id="account-area"><button class="button button-quiet" id="auth-open">Войти</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> ЖИЗНЬ КАМПУСА В ОДНОМ МЕСТЕ</span>
+          <h1>Твой кампус.<br><em>Твои события.</em></h1>
+          <p>Находи интересные мероприятия, знакомься с людьми и создавай события, которые объединяют.</p>
+          <a class="button button-primary" href="#events">Смотреть афишу <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-card art-card-main"><span class="art-tag">CAMPUS LIFE</span><strong>MAKE<br>IT<br>HAPPEN.</strong><span class="art-bottom">IDEAS · PEOPLE · ENERGY</span></div>
+          <div class="floating-note note-top">✳  CREATE</div><div class="floating-note note-bottom">✦ CONNECT</div>
+        </div>
+      </section>
+
+      <section class="content-section" id="events">
+        <div class="section-heading">
+          <div><span class="eyebrow">ОТКРЫВАЙ НОВОЕ</span><h2>Ближайшие события</h2></div>
+          <button class="button button-primary hidden" id="create-event">＋ Создать событие</button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Найти мероприятие..." /></label>
+          <select id="category-filter" aria-label="Категория">
+            <option value="">Все категории</option>
+            <option>Образование</option><option>Культура</option><option>Спорт</option>
+            <option>Наука</option><option>Развлечения</option><option>Волонтёрство</option>
+          </select>
+          <select id="sort-order" aria-label="Сортировка"><option value="soon">Сначала ближайшие</option><option value="latest">Сначала новые публикации</option></select>
+          <label class="check-label"><input id="future-only" type="checkbox" checked /> Только будущие</label>
+        </div>
+        <div id="events-state" class="state-message">Загрузка мероприятий...</div>
+        <div id="events-grid" class="events-grid"></div>
+      </section>
+
+      <section class="content-section my-section hidden" id="my-events">
+        <div class="section-heading"><div><span class="eyebrow">ВАША АКТИВНОСТЬ</span><h2>Мои события</h2></div></div>
+        <div id="my-events-grid" class="events-grid"></div>
+      </section>
+    </main>
+    <footer><a class="brand" href="#"><span class="brand-mark">CP</span><span>CAMPUS <b>PULSE</b></span></a><span>Создавай моменты. Объединяй людей.</span><span>© 2026 CAMPUS PULSE</span></footer>
+  </div>
+
+  <dialog id="auth-dialog" class="dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Закрыть">×</button></form>
+    <span class="eyebrow">РАДЫ ТЕБЯ ВИДЕТЬ</span><h2 id="auth-title">Вход в аккаунт</h2>
+    <form id="auth-form" class="stack-form">
+      <label>Email<input type="email" id="auth-email" required autocomplete="email" placeholder="name@example.com"></label>
+      <label>Пароль<input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="Минимум 6 символов"></label>
+      <p class="form-error" id="auth-error"></p>
+      <button class="button button-primary" id="auth-submit" type="submit">Войти</button>
+    </form>
+    <p class="switch-auth"><span id="auth-switch-text">Нет аккаунта?</span> <button id="auth-switch" type="button">Зарегистрироваться</button></p>
+  </dialog>
+
+  <dialog id="event-dialog" class="dialog dialog-wide">
+    <form method="dialog" class="dialog-close"><button aria-label="Закрыть">×</button></form>
+    <span class="eyebrow">НОВОЕ СОБЫТИЕ</span><h2 id="event-dialog-title">Создать мероприятие</h2>
+    <form id="event-form" class="stack-form">
+      <input type="hidden" id="event-id">
+      <label>Название<input id="event-title" required minlength="5" maxlength="80" placeholder="Например, День открытых проектов"></label>
+      <label>Описание<textarea id="event-description" required minlength="15" maxlength="600" rows="4" placeholder="Расскажите, что ждёт участников..."></textarea></label>
+      <div class="form-row">
+        <label>Категория<select id="event-category" required><option value="">Выберите категорию</option><option>Образование</option><option>Культура</option><option>Спорт</option><option>Наука</option><option>Развлечения</option><option>Волонтёрство</option></select></label>
+        <label>Дата и время<input id="event-date" type="datetime-local" required></label>
+      </div>
+      <label>Место проведения<input id="event-location" required maxlength="120" placeholder="Корпус, аудитория или адрес"></label>
+      <label>Оформление карточки<select id="event-cover"><option value="violet">Фиолетовый</option><option value="orange">Оранжевый</option><option value="green">Зелёный</option><option value="blue">Синий</option></select></label>
+      <label>Статус<select id="event-status"><option value="published">Опубликовано</option><option value="draft">Черновик</option><option value="cancelled">Отменено</option></select></label>
+      <p class="form-error" id="event-error"></p>
+      <button class="button button-primary" type="submit">Сохранить событие</button>
+    </form>
+  </dialog>
+
+  <dialog id="details-dialog" class="dialog dialog-wide">
+    <form method="dialog" class="dialog-close"><button aria-label="Закрыть">×</button></form>
+    <div id="details-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
