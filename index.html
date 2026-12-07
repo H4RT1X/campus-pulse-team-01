@@ -46,6 +46,14 @@
           <select id="sort-order" aria-label="Сортировка"><option value="soon">Сначала ближайшие</option><option value="latest">Сначала новые публикации</option></select>
           <label class="check-label"><input id="future-only" type="checkbox" checked /> Только будущие</label>
         </div>
+        <button
+                class="text-button"
+                id="reset-filters"
+                type="button"
+                hidden
+        >
+          Сбросить фильтры
+        </button>
         <div id="events-state" class="state-message">Загрузка мероприятий...</div>
         <div id="events-grid" class="events-grid"></div>
       </section>
