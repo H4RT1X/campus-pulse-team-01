@@ -117,17 +117,42 @@ document.querySelector('#event-form').addEventListener('submit', async e => {
   document.querySelector(`#${id}`).addEventListener('input', () => import('./modules/events.js').then(m => m.renderEvents()));
 });
 setEventSelectHandler(showDetails);
-if (!isSupabaseConfigured) {
-  document.querySelector('#events-state').textContent = 'Для подключения укажите настройки Supabase в .env.local. После этого каталог загрузится из облачной базы.';
-} else {
-  await loadEvents();
-  const { data } = await getSession();
-  user = data.session?.user ?? null;
-  updateAuthUI();
-  await loadMyEvents(user);
-  onAuthChange(async session => {
-    user = session?.user ?? null;
+
+async function initializeApp() {
+  if (!isSupabaseConfigured) {
+    document.querySelector('#events-state').textContent =
+      'Для подключения укажите настройки Supabase в .env.local. После этого каталог загрузится из облачной базы.';
+    return;
+  }
+
+  try {
+    await loadEvents();
+
+    const { data, error } = await getSession();
+
+    if (error) {
+      throw error;
+    }
+
+    user = data.session?.user ?? null;
+
     updateAuthUI();
+
     await loadMyEvents(user);
-  });
+
+    onAuthChange(async session => {
+      user = session?.user ?? null;
+
+      updateAuthUI();
+
+      await loadMyEvents(user);
+    });
+
+  } catch (error) {
+    console.error('Ошибка инициализации приложения:', error);
+    toast('Не удалось инициализировать приложение: ' + error.message, true);
+  }
 }
+
+initializeApp();
+
